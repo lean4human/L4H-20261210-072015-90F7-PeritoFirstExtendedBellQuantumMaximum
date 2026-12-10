@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At d equal to two Alice has two settings and Bob has three, as in the binary example in Section II.A.",
+      "clause": "outcomes-and-setting-indices",
+      "conclusion": "The last Bob index is d and the first d indices are precisely the ones used in the double sum.",
+      "definitions": "Finite index types give zero-based settings. The outcomes are encoded by the d-th root eigenvalues of each projective observable.",
+      "dependencies": "The setting and outcome convention comes from Section II and the specific first extended test from Eq. (10). The root definition at Target.lean lines 5–6 matches the Fourier convention.",
+      "hypotheses": "The number of outcomes is shared across both parties and across all measurement settings.",
+      "nonvacuity": "Identity observables can be supplied at every index in each of the two finite input families.",
+      "quantifiers": "For every natural number d at least two, the strategy includes an Alice observable for each of two settings and a Bob observable for each of d plus one settings.",
+      "scope_and_credit": "Perito and coauthors define the first extended test in Section III.B, whose extra setting distinguishes it from the Conjecture 1 test.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero-dimensional strategies are excluded by the shared-state trace condition. Zero spectral projections are permitted for outcomes of zero probability.",
+      "clause": "local-dimensions-and-projective-measurements",
+      "conclusion": "The value set ranges over the finite projective model, which realizes the same finite-dimensional POVM correlations by local dilation.",
+      "definitions": "A unitary whose d-th power is identity has spectral projections labeled by the d-th roots of unity, giving the projective measurements in the Fourier convention of Section II.",
+      "dependencies": "The predicate uses Mathlib’s unitary group and matrix power. Spectral decomposition explains the correspondence with Eq. (2).",
+      "hypotheses": "The dimensions are finite and may differ. The unitary and power conditions are imposed separately for each Alice and Bob observable.",
+      "nonvacuity": "In dimension one, the identity observable meets both unitarity and the power equation at every setting.",
+      "quantifiers": "Membership quantifies over both local dimensions and demands the observable predicate at every setting of each party.",
+      "scope_and_credit": "Section II attributes the Fourier observable convention to the source setup. The paper’s dimension-d witness is one allowed strategy.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When either local dimension is zero, the product index set is empty and the trace cannot be one.",
+      "clause": "shared-density-state",
+      "conclusion": "Taking linear expectations in the density matrix extends the source’s Eq. (1) vector notation to mixed states, which also have purifications in enlarged local dimensions.",
+      "definitions": "The product basis identifies the tensor-product space with indices in Fin n times Fin m. The CStarMatrix order expresses positive semidefiniteness.",
+      "dependencies": "This representation uses Mathlib’s matrix order and trace. The product indices agree with those of the Kronecker products in bellSum.",
+      "hypotheses": "The carrier requires positive semidefiniteness and trace one on the joint system.",
+      "nonvacuity": "The positive scalar matrix with entry one is an admissible density state when both local dimensions are one.",
+      "quantifiers": "A shared density matrix is supplied for every strategy witnessing membership in the value set, at that strategy’s local dimensions.",
+      "scope_and_credit": "The underlying bipartite state model is from Section II. The maximally entangled state in Section III.B is the paper’s specific witness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For d equal to two the root is minus one and the expression reduces to the CHSH part and the correlator in Eq. (4).",
+      "clause": "first-extended-bell-sum",
+      "conclusion": "The pre-adjoint matrix in Eq. (10) is the weighted double sum with the single extra term formed from A zero and B d.",
+      "definitions": "The root is exp of two pi times the imaginary unit divided by d. Its exponent is the product of the natural-number input indices.",
+      "dependencies": "The Lean expression uses the root definition, complex scalar multiplication and Mathlib’s Kronecker product.",
+      "hypotheses": "The Bob family has an extra index so that castSucc embeds the first d inputs and Fin.last selects the final input.",
+      "nonvacuity": "At d equal to two the sum contains four ordinary terms and one added term, each with well-defined matrix indices.",
+      "quantifiers": "The sum runs over both Alice inputs and the first d Bob inputs for every strategy.",
+      "scope_and_credit": "Eq. (10) defines the published first extended functional. Eq. (11) takes the double-sum part and corresponds to the already registered Conjecture 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the binary example the observables are Hermitian and the same real-trace convention gives the expectation of Eq. (4).",
+      "clause": "hermitian-expectation",
+      "conclusion": "Adding the adjoint contribution and dividing by two takes the real part of the complex trace, which is the value returned by bellValue.",
+      "definitions": "The adjoint is the conjugate transpose. Its sum with the pre-adjoint matrix, divided by two, is Eq. (10)’s Bell operator.",
+      "dependencies": "Cyclicity of the matrix trace and its compatibility with taking adjoints identify the two expressions without an extra normalization factor.",
+      "hypotheses": "The density matrix is Hermitian by positive semidefiniteness. Trace cyclicity moves the state across the product after conjugation.",
+      "nonvacuity": "The identity measurements and trace-one scalar state give a concrete real trace in the admitted domain.",
+      "quantifiers": "The real Bell expectation is evaluated for each admitted pair of measurement families and each admitted state.",
+      "scope_and_credit": "This is the expectation of the first extended operator in Eq. (10), in the source authors’ Fourier convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sine denominator is positive for d at least two. The expression gives two times square root of two plus one at d equal to two and gives five at d equal to three.",
+      "clause": "exact-attained-maximum",
+      "conclusion": "The direction is a universal upper inequality together with existential equality at two divided by sin of pi over two d, plus one.",
+      "definitions": "quantumValues is the image of the legal strategies under bellValue. IsGreatest asserts membership and the upper-bound property for that real set.",
+      "dependencies": "Eq. (17) evaluates the unextended strategy. With the choice B d equal to the adjoint of Z, the Eq. (10) extension adds one on the stated state.",
+      "hypotheses": "The quantified strategy families and density condition are precisely those in quantumValues, with the outcome restriction from the premise on d.",
+      "nonvacuity": "Identity strategies witness that the value set is nonempty. The paper’s attaining candidate uses valid observables and a maximally entangled state for each d.",
+      "quantifiers": "For every integer d at least two, all strategies satisfy the upper bound and some admitted strategy for that d attains the value.",
+      "scope_and_credit": "The registered claim follows the intended maximum-value clause of Conjecture 2. The paper gives the witness, and the fixed TrureTuring declaration is a result about Conjecture 1.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "62538353461e91c2642b5ee962050b9efd481661a7fe9d5425fd5a64ae8fd915",
+  "repository": "lean4human/L4H-20261210-072015-90F7-PeritoFirstExtendedBellQuantumMaximum",
+  "reviewer_operation": "site-review-LnTCDug2EnPWQFqqHpyH6O9hPJXRY2FRaFkIldhdink",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen clauses cover every part of the registered maximum-value question. They tie Section II and Eq. (10) to the outcome count, both setting ranges, arbitrary finite dimensions, the projective and state conditions, and the real expectation. They identify both greatestness obligations for every d at least two. Eq. (17), the extra observable in the paragraph before Conjecture 2, and the binary value on p. 3 establish the correction of the two printed denominators. The source locators identify the randomness assertion of Conjecture 2 and the related uniqueness and self-testing questions as independently scoped.",
+  "source_digest": "4f9f89e9635ff1193975ab86108e5d11f3a8727ded6fc0bd8771115be2d8c4be",
+  "target_id": "proposition"
+}

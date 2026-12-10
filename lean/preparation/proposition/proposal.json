@@ -1,0 +1,110 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $d\\ge 2$ be an integer and $\\omega=\\exp(2\\pi i/d)$. Alice has settings $x\\in\\{0,1\\}$ and Bob has settings $y\\in\\{0,\\ldots,d\\}$. Each measurement has $d$ possible outcomes.",
+      "id": "outcomes-and-setting-indices",
+      "lean_fragment": "  {v | ∃ (n m : ℕ) (A : Fin 2 → Matrix (Fin n) (Fin n) ℂ)\n      (B : Fin (d + 1) → Matrix (Fin m) (Fin m) ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The local Hilbert spaces $\\mathbb C^n$ and $\\mathbb C^m$ have arbitrary finite dimensions. The projective measurements are represented by unitary matrices $A_x$ and $B_y$ with $A_x^d=I$ and $B_y^d=I$.",
+      "id": "local-dimensions-and-projective-measurements",
+      "lean_fragment": "def PeritoExtendedTarget.IsDObservable (d : ℕ) {n : ℕ}\n    (A : Matrix (Fin n) (Fin n) ℂ) : Prop :=\n  A ∈ Matrix.unitaryGroup (Fin n) ℂ ∧ A ^ d = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The shared state $\\rho$ is positive semidefinite with trace one on $\\mathbb C^n\\otimes\\mathbb C^m$.",
+      "id": "shared-density-state",
+      "lean_fragment": "def PeritoExtendedTarget.DensityState (n m : ℕ) :=\n  {ρ : CStarMatrix (Fin n × Fin m) (Fin n × Fin m) ℂ //\n    0 ≤ ρ ∧ Matrix.trace ρ = 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "S_d=\\sum_{x=0}^{1}\\sum_{y=0}^{d-1}\\omega^{xy}A_x\\otimes B_y+A_0\\otimes B_d,",
+      "id": "first-extended-bell-sum",
+      "lean_fragment": "  (∑ x : Fin 2, ∑ y : Fin d,\n    PeritoExtendedTarget.root d ^ (x.val * y.val) • (A x ⊗ₖ B y.castSucc)) +\n    (A 0 ⊗ₖ B (Fin.last d))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\langle\\bar I_d\\rangle_\\rho\n=\\operatorname{tr}\\!\\left(\\rho\\,\\frac{S_d+S_d^\\dagger}{2}\\right)\n=\\operatorname{Re}\\operatorname{tr}(\\rho S_d).",
+      "id": "hermitian-expectation",
+      "lean_fragment": "  (Matrix.trace (ρ.1 * PeritoExtendedTarget.bellSum d A B)).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $d\\ge 2$, show that the maximum quantum value of the first extended Bell functional $\\bar I_d$ in Eq. (10) is\n$$\n\\frac{2}{\\sin(\\pi/(2d))}+1.\n$$\nIn other words, prove the upper bound for all strategies and show that at least one strategy attains it for every $d$.",
+      "id": "exact-attained-maximum",
+      "lean_fragment": "  ∀ d : ℕ, 2 ≤ d →\n    IsGreatest (PeritoExtendedTarget.quantumValues d)\n      (2 / Real.sin (Real.pi / (2 * (d : ℝ))) + 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d99862ebc422f2a60ca34d73ac6ad9412f88569e",
+  "reading": {
+    "en": {
+      "contribution": "The registered proposition asks for the sharp upper bound $2/\\sin(\\pi/(2d))+1$ and for a strategy that attains it for each $d\\ge 2$.",
+      "credit": "Ignacio Perito, Raffaele D’Avino, Michał Jung, Piotr Mironowicz, Antonio Acín, and Remigiusz Augusiak proposed the first extended functional and gave its attaining strategy. The fixed TrureTuring declaration establishes the sharp value of the unextended functional in Conjecture 1.",
+      "motivation": "The exact attained maximum gives the Bell-value benchmark for the first family used in the paper’s global randomness analysis.",
+      "statement": "For each integer $d\\ge 2$, show that the maximum quantum value of the first extended Bell functional $\\bar I_d$ in Eq. (10) is\n$$\n\\frac{2}{\\sin(\\pi/(2d))}+1.\n$$\nIn other words, prove the upper bound for all strategies and show that at least one strategy attains it for every $d$.",
+      "title": "The exact quantum maximum of Perito et al.’s first extended Bell functional"
+    },
+    "zh": {
+      "contribution": "冻结命题要求对每个 $d\\ge 2$ 证明锐利上界 $2/\\sin(\\pi/(2d))+1$，并给出能达到该上界的量子策略。",
+      "credit": "Ignacio Perito、Raffaele D’Avino、Michał Jung、Piotr Mironowicz、Antonio Acín 和 Remigiusz Augusiak 提出第一族扩展泛函并给出取等策略。TrureTuring 的固定声明给出猜想 1 中未扩展泛函的精确最大值。",
+      "motivation": "第一族 Bell 泛函在量子策略下可达到的精确最大值，是论文分析全局随机性的基准。",
+      "statement": "证明对每个整数 $d\\ge 2$，式 (10) 所定义的第一族扩展 Bell 泛函 $\\bar I_d$ 的最大量子值为\n$$\n\\frac{2}{\\sin(\\pi/(2d))}+1.\n$$\n也就是说，证明该上界适用于所有策略，并且每个 $d$ 都至少有一种策略达到该上界。",
+      "title": "Perito 等人第一族扩展 Bell 泛函的精确量子最大值"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-072015-90F7-PeritoFirstExtendedBellQuantumMaximum",
+  "review_scope": {
+    "boundary_cases": "The quantified range starts at two. The binary case recovers the CHSH value plus one, and the qutrit witness gives five. A zero-dimensional joint space has trace zero and hence cannot supply a density state.",
+    "correspondence": {
+      "conclusion": "For every integer $d\\ge 2$, every admitted value is at most $2/\\sin(\\pi/(2d))+1$, and this number is itself an admitted value.",
+      "correspondence": "The two p. 4 printed occurrences of $2/[d\\sin(\\pi/(2d))]+1$ have an extra factor $d$. The Eq. (17) witness contributes $2/\\sin(\\pi/(2d))$ and its added Eq. (10) correlator contributes one. Section II.A gives the independent check $2\\sqrt{2}+1$ at $d=2$. Lean expresses the corrected claim through membership and greatestness in the set of real Bell expectations.",
+      "definitions": "Section II, Eqs. (1)–(3), supplies the tensor-product behavior, the Fourier convention and the projective observables. Eq. (10) adds the last Bob setting and takes the Hermitian part of the resulting sum.",
+      "hypotheses": "The dimension of each local space is arbitrary and finite. Each projective observable is unitary with its d-th power equal to the identity, and the shared state is positive semidefinite with trace one.",
+      "reviewer": "site-review-LnTCDug2EnPWQFqqHpyH6O9hPJXRY2FRaFkIldhdink",
+      "scope": "The target is the maximum-value clause of Conjecture 2. The randomness assertion within that conjecture and the paper’s questions about uniqueness and self-testing have separate source coordinates.",
+      "source_statement": "In arXiv:2606.21362v3, Section III.B, Eq. (10) and the maximal-value clause of Conjecture 2 on p. 4 specify the first extended Bell functional and conjecture optimality. Eq. (17) gives the value of the unextended witness and the paragraph preceding Conjecture 2 extends that witness with $B_d=Z^\\dagger$."
+    },
+    "dependencies": "The definitions use Mathlib matrix unitary, order, tensor product and trace operations. Source correspondence uses Section II and Eqs. (10), (11), (13), (15)–(17), with Appendix C for the validity of the first d Bob observables in the paper’s witness.",
+    "domains": "The model ranges over all finite local dimensions and projective strategies. A local finite-dimensional Naimark dilation preserves all POVM correlations. Finite-rank approximation of vectors in the spatial tensor product and compression to finite local subspaces preserve the supremum for this finite Bell test, and the finite-dimensional witness attains it.",
+    "nonvacuity": "For every allowed d, one-dimensional local spaces with all identity observables and the scalar density one give a legal strategy. Attaining the conjectured upper value is a separate membership requirement.",
+    "preparer": "site-publication-d99862ebc422f2a60ca34d73ac6ad9412f88569e",
+    "reviewer": "site-review-LnTCDug2EnPWQFqqHpyH6O9hPJXRY2FRaFkIldhdink",
+    "source_sha256": "4f9f89e9635ff1193975ab86108e5d11f3a8727ded6fc0bd8771115be2d8c4be",
+    "target_digest": "ca1e69461a89d931b3d3540fcc2f83565aada4a5de47b5d8080aedbdc38ec801"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ignacio Perito",
+      "Raffaele D’Avino",
+      "Michał Jung",
+      "Piotr Mironowicz",
+      "Antonio Acín",
+      "Remigiusz Augusiak"
+    ],
+    "locator": "§ III.B, Eq. (10) and the maximal-value clause of Conjecture 2, p. 4. The printed clause has an extra factor $d$ in the denominator. Eq. (10), Eq. (17), and the strategy with $B_d=Z^\\dagger$ in the paragraph immediately before Conjecture 2 give the intended value $2/\\sin(\\pi/(2d))+1$.",
+    "path": "README.md",
+    "prior_credit": "Perito, D’Avino, Jung, Mironowicz, Acín, and Augusiak give the first extended functional and the attaining strategy in § III.B. They prove the $d=2$ maximum in § II.A and give numerical evidence for the general bound through the unextended functional. The fixed TrureTuring theorem gives the sharp upper bound for $I_d$. The added term in Eq. (10) contributes at most $1$, attained by the paper’s choice $B_d=Z^\\dagger$ on its maximally entangled state.",
+    "revision": "d99862ebc422f2a60ca34d73ac6ad9412f88569e",
+    "sha256": "4f9f89e9635ff1193975ab86108e5d11f3a8727ded6fc0bd8771115be2d8c4be"
+  },
+  "source_digest": "4f9f89e9635ff1193975ab86108e5d11f3a8727ded6fc0bd8771115be2d8c4be",
+  "sources": {
+    "README.md": {
+      "sha256": "4f9f89e9635ff1193975ab86108e5d11f3a8727ded6fc0bd8771115be2d8c4be"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Matrix Kronecker ComplexOrder MatrixOrder\n\nnoncomputable def PeritoExtendedTarget.root (d : ℕ) : ℂ :=\n  Complex.exp (2 * Real.pi * Complex.I / d)\n\ndef PeritoExtendedTarget.IsDObservable (d : ℕ) {n : ℕ}\n    (A : Matrix (Fin n) (Fin n) ℂ) : Prop :=\n  A ∈ Matrix.unitaryGroup (Fin n) ℂ ∧ A ^ d = 1\n\ndef PeritoExtendedTarget.DensityState (n m : ℕ) :=\n  {ρ : CStarMatrix (Fin n × Fin m) (Fin n × Fin m) ℂ //\n    0 ≤ ρ ∧ Matrix.trace ρ = 1}\n\n/-- The operator before adding its adjoint and dividing by two in Eq. (10). -/\nnoncomputable def PeritoExtendedTarget.bellSum (d : ℕ) {n m : ℕ}\n    (A : Fin 2 → Matrix (Fin n) (Fin n) ℂ)\n    (B : Fin (d + 1) → Matrix (Fin m) (Fin m) ℂ) :\n    Matrix (Fin n × Fin m) (Fin n × Fin m) ℂ :=\n  (∑ x : Fin 2, ∑ y : Fin d,\n    PeritoExtendedTarget.root d ^ (x.val * y.val) • (A x ⊗ₖ B y.castSucc)) +\n    (A 0 ⊗ₖ B (Fin.last d))\n\nnoncomputable def PeritoExtendedTarget.bellValue (d : ℕ) {n m : ℕ}\n    (A : Fin 2 → Matrix (Fin n) (Fin n) ℂ)\n    (B : Fin (d + 1) → Matrix (Fin m) (Fin m) ℂ)\n    (ρ : PeritoExtendedTarget.DensityState n m) : ℝ :=\n  (Matrix.trace (ρ.1 * PeritoExtendedTarget.bellSum d A B)).re\n\ndef PeritoExtendedTarget.quantumValues (d : ℕ) : Set ℝ :=\n  {v | ∃ (n m : ℕ) (A : Fin 2 → Matrix (Fin n) (Fin n) ℂ)\n      (B : Fin (d + 1) → Matrix (Fin m) (Fin m) ℂ)\n      (ρ : PeritoExtendedTarget.DensityState n m),\n    (∀ x, PeritoExtendedTarget.IsDObservable d (A x)) ∧\n    (∀ y, PeritoExtendedTarget.IsDObservable d (B y)) ∧\n    PeritoExtendedTarget.bellValue d A B ρ = v}\n\n/-- The exact, attained quantum maximum of the first extended functional. -/\ndef wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 2 ≤ d →\n    IsGreatest (PeritoExtendedTarget.quantumValues d)\n      (2 / Real.sin (Real.pi / (2 * (d : ℝ))) + 1)\n",
+    "state": "preparing",
+    "target_digest": "ca1e69461a89d931b3d3540fcc2f83565aada4a5de47b5d8080aedbdc38ec801"
+  },
+  "target_id": "proposition"
+}
