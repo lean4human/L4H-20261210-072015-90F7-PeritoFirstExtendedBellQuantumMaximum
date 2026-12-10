@@ -36,11 +36,11 @@
         "locator": "§ III.B, Eq. (10) and the maximal-value clause of Conjecture 2, p. 4. The printed clause has an extra factor $d$ in the denominator. Eq. (10), Eq. (17), and the strategy with $B_d=Z^\\dagger$ in the paragraph immediately before Conjecture 2 give the intended value $2/\\sin(\\pi/(2d))+1$.",
         "path": "README.md",
         "prior_credit": "Perito, D’Avino, Jung, Mironowicz, Acín, and Augusiak give the first extended functional and the attaining strategy in § III.B. They prove the $d=2$ maximum in § II.A and give numerical evidence for the general bound through the unextended functional. The fixed TrureTuring theorem gives the sharp upper bound for $I_d$. The added term in Eq. (10) contributes at most $1$, attained by the paper’s choice $B_d=Z^\\dagger$ on its maximally entangled state.",
-        "revision": "d99862ebc422f2a60ca34d73ac6ad9412f88569e",
-        "sha256": "4f9f89e9635ff1193975ab86108e5d11f3a8727ded6fc0bd8771115be2d8c4be"
+        "revision": "029f66dd705be4b34bc1322cbc3fd995340e645e",
+        "sha256": "b11c130878174c0539201dee95166f5e9a2f2d53ffdf4ef33cc4688b57b4018a"
       },
       "state": "preparing",
-      "target_digest": "ca1e69461a89d931b3d3540fcc2f83565aada4a5de47b5d8080aedbdc38ec801"
+      "target_digest": "f24c890cb81bfbbf4ce15b2eeb08e431c82c3405ad057ec68128bb6f3e7a000d"
     }
   }
 }
