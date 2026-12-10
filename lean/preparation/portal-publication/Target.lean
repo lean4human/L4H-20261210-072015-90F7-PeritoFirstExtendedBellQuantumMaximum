@@ -26,7 +26,8 @@ noncomputable def PeritoExtendedTarget.bellValue (d : ℕ) {n m : ℕ}
     (A : Fin 2 → Matrix (Fin n) (Fin n) ℂ)
     (B : Fin (d + 1) → Matrix (Fin m) (Fin m) ℂ)
     (ρ : PeritoExtendedTarget.DensityState n m) : ℝ :=
-  (Matrix.trace (ρ.1 * PeritoExtendedTarget.bellSum d A B)).re
+  let densityMatrix : Matrix (Fin n × Fin m) (Fin n × Fin m) ℂ := ρ.1
+  (Matrix.trace (densityMatrix * PeritoExtendedTarget.bellSum d A B)).re
 
 def PeritoExtendedTarget.quantumValues (d : ℕ) : Set ℝ :=
   {v | ∃ (n m : ℕ) (A : Fin 2 → Matrix (Fin n) (Fin n) ℂ)
