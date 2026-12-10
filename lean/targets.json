@@ -24,6 +24,30 @@
           "value": "这个等式给出第一族 Bell 泛函在 Bob 有 $d+1$ 个测量设置时能够达到的精确最大值。"
         }
       },
+      "review": {
+        "boundary_cases": "The quantified range starts at two. The binary case recovers the CHSH value plus one, and the qutrit witness gives five. A zero-dimensional joint space has trace zero and hence cannot supply a density state.",
+        "correspondence": {
+          "conclusion": "For every integer $d\\ge 2$, every admitted value is at most $2/\\sin(\\pi/(2d))+1$, and this number is itself an admitted value.",
+          "correspondence": "The two p. 4 printed occurrences of $2/[d\\sin(\\pi/(2d))]+1$ have an extra factor $d$. The Eq. (17) witness contributes $2/\\sin(\\pi/(2d))$ and its added Eq. (10) correlator contributes one. Section II.A gives the independent check $2\\sqrt{2}+1$ at $d=2$. Lean expresses the corrected claim through membership and greatestness in the set of real Bell expectations.",
+          "definitions": "Section II, Eqs. (1)–(3), supplies the tensor-product behavior, the Fourier convention and the projective observables. Eq. (10) adds the last Bob setting and takes the Hermitian part of the resulting sum.",
+          "hypotheses": "The dimension of each local space is arbitrary and finite. Each projective observable is unitary with its d-th power equal to the identity, and the shared state is positive semidefinite with trace one.",
+          "reviewer": "site-review-LnTCDug2EnPWQFqqHpyH6O9hPJXRY2FRaFkIldhdink",
+          "scope": "The target is the maximum-value clause of Conjecture 2. The randomness assertion within that conjecture and the paper’s questions about uniqueness and self-testing have separate source coordinates.",
+          "source_statement": "In arXiv:2606.21362v3, Section III.B, Eq. (10) and the maximal-value clause of Conjecture 2 on p. 4 specify the first extended Bell functional and conjecture optimality. Eq. (17) gives the value of the unextended witness and the paragraph preceding Conjecture 2 extends that witness with $B_d=Z^\\dagger$."
+        },
+        "dependencies": "The definitions use Mathlib matrix unitary, order, tensor product and trace operations. Source correspondence uses Section II and Eqs. (10), (11), (13), (15)–(17), with Appendix C for the validity of the first d Bob observables in the paper’s witness.",
+        "domains": "The model ranges over all finite local dimensions and projective strategies. A local finite-dimensional Naimark dilation preserves all POVM correlations. Finite-rank approximation of vectors in the spatial tensor product and compression to finite local subspaces preserve the supremum for this finite Bell test, and the finite-dimensional witness attains it.",
+        "evidence": {
+          "audit_sha256": "d1d461a91cac34809a3f85cc022d9b155dd5bd5d0e13a9c374c6f07852d175a3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "62538353461e91c2642b5ee962050b9efd481661a7fe9d5425fd5a64ae8fd915"
+        },
+        "nonvacuity": "For every allowed d, one-dimensional local spaces with all identity observables and the scalar density one give a legal strategy. Attaining the conjectured upper value is a separate membership requirement.",
+        "preparer": "site-publication-d99862ebc422f2a60ca34d73ac6ad9412f88569e",
+        "reviewer": "site-review-LnTCDug2EnPWQFqqHpyH6O9hPJXRY2FRaFkIldhdink",
+        "source_sha256": "4f9f89e9635ff1193975ab86108e5d11f3a8727ded6fc0bd8771115be2d8c4be",
+        "target_digest": "ca1e69461a89d931b3d3540fcc2f83565aada4a5de47b5d8080aedbdc38ec801"
+      },
       "source": {
         "authors": [
           "Ignacio Perito",
@@ -39,7 +63,7 @@
         "revision": "d99862ebc422f2a60ca34d73ac6ad9412f88569e",
         "sha256": "4f9f89e9635ff1193975ab86108e5d11f3a8727ded6fc0bd8771115be2d8c4be"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ca1e69461a89d931b3d3540fcc2f83565aada4a5de47b5d8080aedbdc38ec801"
     }
   }
