@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At d = 2 the phase is −1, giving the signs in the qubit operator of Eq. (4). The target does not assert an extremum for d = 0 or d = 1.",
+      "clause": "parameter-and-root",
+      "conclusion": "The root is raised to the product of the two setting indices in the Bell sum, preserving the Fourier coefficient of Eq. (10).",
+      "definitions": "The phase is exp(2πi/d). Complex.exp computes the exponential of the purely imaginary angle with positive sign as in Section II.",
+      "dependencies": "The correspondence uses the complex exponential and real-to-complex coercion from Mathlib. It requires no quantum bound or uniqueness assumption.",
+      "hypotheses": "The sentence imposes d ≥ 2, so the natural-to-complex coercion in the denominator represents a positive integer.",
+      "nonvacuity": "Every integer at least two defines a phase and is represented by a natural number in the quantifier. The threshold admits the qubit case.",
+      "quantifiers": "The integer outcome number is universally quantified at the proposition level. The root function takes that same natural-number parameter as input.",
+      "scope_and_credit": "The authors specify the phase in Section II in their Fourier conventions. The clause identifies a definition used in the first family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If either dimension is zero, the indexed product space has empty basis and trace zero, so the trace-one constraint excludes that choice.",
+      "clause": "measurement-settings-and-strategies",
+      "conclusion": "The equality bellValue d A B ρ = v records exactly which observed values enter the set on which IsGreatest acts.",
+      "definitions": "Alice has the indices in Fin 2. Bob has the indices in Fin (d + 1), whose final index is d. Matrix entries are complex.",
+      "dependencies": "The finite-outcome projective and POVM correlation models agree by local simultaneous finite-dimensional Naimark dilation. The Lean set directly encodes the projective model.",
+      "hypotheses": "The allowed local dimensions vary independently. All indexed observables must satisfy IsDObservable, and a density state is part of the witness.",
+      "nonvacuity": "Positive-dimensional strategies exist. In local dimension one, identity observables and a trace-one scalar state supply a strategy for every d.",
+      "quantifiers": "A value belongs to the set when some finite n and m and some strategy realize it. The upper bound on the entire set therefore covers every such pair of local dimensions.",
+      "scope_and_credit": "Sections II and III.B specify the bipartite setting and the outcome count. The statement ranges over finite tensor-product strategies.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When d = 2, the unitary power relation implies each observable equals its adjoint and its possible eigenvalues are 1 and −1.",
+      "clause": "measurement-powers",
+      "conclusion": "The observable predicate selects exactly the operators allowed in the two measurement families of the frozen value set.",
+      "definitions": "Membership in Matrix.unitaryGroup and the identity A ^ d = 1 encode the root-of-unity spectrum of a projective measurement.",
+      "dependencies": "The correspondence uses finite-dimensional spectral decomposition of unitaries and the Fourier construction from the projectors in Section II.",
+      "hypotheses": "Each observable is required to be unitary and have d-th power equal to the identity. Spectral subspaces for individual outcome labels may be zero.",
+      "nonvacuity": "The identity matrix satisfies both parts of the predicate in every positive dimension. The source also provides a specific attaining strategy.",
+      "quantifiers": "The test applies to every Alice setting and every Bob setting, including the added setting, through the quantifiers in the value-set definition.",
+      "scope_and_credit": "The general measurement convention is due to the source authors. This clause places no restriction that every outcome has positive probability.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty finite basis cannot support a trace-one density state. A one-dimensional space already supports a normalized scalar density state.",
+      "clause": "density-state",
+      "conclusion": "The density state supplies the matrix whose product with the Bell sum is traced to obtain the real quantum expectation.",
+      "definitions": "The product index Fin n × Fin m is the tensor-product basis. Nonnegativity in the matrix order expresses positive semidefiniteness.",
+      "dependencies": "This uses the CStarMatrix order and trace from Mathlib. Finite-dimensional purification accounts for the vector-state convention of Eq. (1).",
+      "hypotheses": "Both positive semidefiniteness and trace one are imposed. The state may be mixed, which preserves the paper’s correlations by purification with an unused local ancillary system.",
+      "nonvacuity": "Rank-one density matrices of unit vectors satisfy the predicate, including the paper’s maximally entangled states on local dimensions d.",
+      "quantifiers": "A density matrix on the joint finite-dimensional space is part of each existential strategy witness for a value.",
+      "scope_and_credit": "The original shared state is described in Section II. The matrix description gives the same finite-dimensional correlation model.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For d = 2 the double sum has four terms with the CHSH signs, and adding the last term produces the operator in Eq. (4).",
+      "clause": "extended-bell-sum",
+      "conclusion": "The Bell sum adds A₀ ⊗ B_d once, with coefficient one, to the non-Hermitian sum underlying Eq. (11), as in Eq. (10).",
+      "definitions": "Exponent x.val * y.val gives xy. Kronecker product represents the tensor product, and castSucc includes y < d in Fin (d + 1).",
+      "dependencies": "The correspondence uses finite sums, scalar multiplication and Kronecker products. The Hermitian part is accounted for in the value definition.",
+      "hypotheses": "The operator is formed from the dimensions and measurement arrays of a single strategy. The last Bob operator obeys the same observable predicate.",
+      "nonvacuity": "Both the first d settings and the last setting exist throughout the quantified range. The last index is outside castSucc’s image.",
+      "quantifiers": "The operator uses both Alice settings and the first d Bob settings in the double sum. Its final term uses the single remaining Bob setting.",
+      "scope_and_credit": "The extra term is part of the authors’ § III.B definition and distinguishes this conjectural maximum from Conjecture 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the Bell operator is already Hermitian, as in the binary case, the real-part convention leaves its real expectation unchanged.",
+      "clause": "real-expectation",
+      "conclusion": "The real part of trace(ρ S_d) is trace(ρ(S_d + S_d†)/2), so the target retains the normalization in Eq. (10).",
+      "definitions": "The explicit densityMatrix binding is the same underlying matrix as ρ.1. The returned scalar is the real part of trace(ρ S_d).",
+      "dependencies": "The identity uses trace cyclicity and adjoints. The replacement gives the multiplication an explicit ordinary Matrix type for CI elaboration.",
+      "hypotheses": "The density matrix is Hermitian by positive semidefiniteness. Trace cyclicity then identifies the expectation of S_d† with the conjugate of the expectation of S_d.",
+      "nonvacuity": "Each admissible finite strategy gives a real scalar and hence an element of quantumValues. The matrix retyping introduces no additional condition.",
+      "quantifiers": "The calculation applies to every finite-dimensional strategy and its density state before the upper-bound quantifier is imposed.",
+      "scope_and_credit": "The Hermitian expression is the source authors’ functional. The local type annotation is a portal target repair and contributes no mathematical proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The values 2√2 + 1 at d = 2 and 5 at d = 3 agree with the source’s analytic attainment examples, checking the corrected normalization.",
+      "clause": "exact-value",
+      "conclusion": "The constant agrees with Eq. (17) for the first d settings and the extra unit expectation when the authors choose B_d = Z†.",
+      "definitions": "The target value is 2 / sin(π / (2d)) + 1. The sine’s denominator is 2d inside its argument, and the added one is outside the fraction.",
+      "dependencies": "The correction follows from Eq. (10), Eq. (17) and the strategy at the end of Section III.B. The separate fixed Trureturing theorem covers Eq. (11).",
+      "hypotheses": "Since d ≥ 2, π/(2d) lies in (0, π/4] and the sine is positive. The fixed numerical normalization is consistent with Eq. (10).",
+      "nonvacuity": "The source constructs a strategy attaining the specified value in every d. The proof obligation also requires the upper bound for every feasible strategy.",
+      "quantifiers": "The proposition requires the specified equality of the maximum for every natural d with 2 ≤ d, with no upper restriction on the number of outcomes.",
+      "scope_and_credit": "Perito, D’Avino, Jung, Mironowicz, Acín and Augusiak supplied the maximum-value claim. The v3 paragraph and conjecture both print an extra d.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower endpoint d = 2 is included. The source proves that endpoint in Section II.A, and the target keeps all larger d in scope.",
+      "clause": "upper-bound-and-attainment",
+      "conclusion": "The direction is v ≤ 2 / sin(π / (2d)) + 1 for every admissible v, together with membership at equality. Both are obligations.",
+      "definitions": "IsGreatest combines membership of the given value with its property of upper-bounding every element of quantumValues.",
+      "dependencies": "The source gives attainment and numerical upper-bound evidence. Applying the fixed result to the extended target requires a separate formal bridge for the added term.",
+      "hypotheses": "The feasible set includes the extended measurements, arbitrary finite local dimensions and a joint density matrix obeying the definitions above.",
+      "nonvacuity": "Membership forces an actual maximizing finite-dimensional strategy. An upper bound alone cannot satisfy the assertion even if the feasible set were empty.",
+      "quantifiers": "For each d, the bound ranges over every real value realized by any strategy, and attainment requires some strategy for that same d.",
+      "scope_and_credit": "This independently identifiable maximum-value clause of Conjecture 2 separates from the paper’s additional global-randomness and uniqueness questions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "dddd7fa206af102f921705b72e3ac7d6102242700797f78a22fe3a260121d914",
+  "repository": "lean4human/L4H-20261210-072015-90F7-PeritoFirstExtendedBellQuantumMaximum",
+  "reviewer_operation": "site-review-vZ0ksdmBwyf9PHR3-117LWGyyDvmJANfRzdEmD5rdfI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the title, source text, bilingual statement, assumptions and Target.lean against the independent originating paper arXiv:2606.21362v3. The audit covers the outcome parameter, measurement settings, observable power laws, valid normalized states, Eq. (10) with its additional term, the real expectation, the corrected extremal constant and both obligations of IsGreatest. The extra printed denominator factor conflicts with Eq. (17), the prescribed extension and the low-dimensional examples. The full maximum-value clause is present and distinct from the global-randomness clause. The replacement only types the existing matrix operand explicitly.",
+  "source_digest": "b11c130878174c0539201dee95166f5e9a2f2d53ffdf4ef33cc4688b57b4018a",
+  "target_id": "proposition"
+}
