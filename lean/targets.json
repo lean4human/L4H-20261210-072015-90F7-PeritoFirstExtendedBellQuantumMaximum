@@ -9,5 +9,38 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-072015-90F7-PeritoFirstExtendedBellQuantumMaximum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $d\\ge 2$, show that the maximum quantum value of the first extended Bell functional $\\bar I_d$ in Eq. (10) is\n$$\n\\frac{2}{\\sin(\\pi/(2d))}+1.\n$$\nIn other words, prove the upper bound for all strategies and show that at least one strategy attains it for every $d$.",
+          "title": "The exact quantum maximum of Perito et al.’s first extended Bell functional",
+          "value": "The equality gives the exact attainable benchmark for the first Bell family with $d+1$ Bob settings."
+        },
+        "zh": {
+          "statement": "证明对每个整数 $d\\ge 2$，式 (10) 所定义的第一族扩展 Bell 泛函 $\\bar I_d$ 的最大量子值为\n$$\n\\frac{2}{\\sin(\\pi/(2d))}+1.\n$$\n也就是说，证明该上界适用于所有策略，并且每个 $d$ 都至少有一种策略达到该上界。",
+          "title": "Perito 等人第一族扩展 Bell 泛函的精确量子最大值",
+          "value": "这个等式给出第一族 Bell 泛函在 Bob 有 $d+1$ 个测量设置时能够达到的精确最大值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ignacio Perito",
+          "Raffaele D’Avino",
+          "Michał Jung",
+          "Piotr Mironowicz",
+          "Antonio Acín",
+          "Remigiusz Augusiak"
+        ],
+        "locator": "§ III.B, Eq. (10) and the maximal-value clause of Conjecture 2, p. 4. The printed clause has an extra factor $d$ in the denominator. Eq. (10), Eq. (17), and the strategy with $B_d=Z^\\dagger$ in the paragraph immediately before Conjecture 2 give the intended value $2/\\sin(\\pi/(2d))+1$.",
+        "path": "README.md",
+        "prior_credit": "Perito, D’Avino, Jung, Mironowicz, Acín, and Augusiak give the first extended functional and the attaining strategy in § III.B. They prove the $d=2$ maximum in § II.A and give numerical evidence for the general bound through the unextended functional. The fixed TrureTuring theorem gives the sharp upper bound for $I_d$. The added term in Eq. (10) contributes at most $1$, attained by the paper’s choice $B_d=Z^\\dagger$ on its maximally entangled state.",
+        "revision": "d99862ebc422f2a60ca34d73ac6ad9412f88569e",
+        "sha256": "4f9f89e9635ff1193975ab86108e5d11f3a8727ded6fc0bd8771115be2d8c4be"
+      },
+      "state": "preparing",
+      "target_digest": "ca1e69461a89d931b3d3540fcc2f83565aada4a5de47b5d8080aedbdc38ec801"
+    }
+  }
 }
