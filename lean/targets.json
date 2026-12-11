@@ -24,6 +24,30 @@
           "value": "这个等式给出第一族 Bell 泛函在 Bob 有 $d+1$ 个测量设置时能够达到的精确最大值。"
         }
       },
+      "review": {
+        "boundary_cases": "Empty local dimensions admit no trace-one density matrix. The included cases d = 2 and d = 3 recover the values 2√2 + 1 and 5, respectively, as achieved in the source.",
+        "correspondence": {
+          "conclusion": "IsGreatest requires both the upper bound and attainment at 2 / sin(π / (2d)) + 1 for the first extended functional as defined in Eq. (10).",
+          "correspondence": "The coefficient ω^(xy), Bob’s additional index d and the term A₀ ⊗ B_d match Eq. (10). Taking the real part of the trace is the expectation of its Hermitian symmetrization.",
+          "definitions": "The paper’s Fourier phase, unitary root-of-unity observables and two-party experiment agree with root, IsDObservable, DensityState, bellSum and bellValue in the frozen Lean file.",
+          "hypotheses": "For every natural d ≥ 2, strategies may use any pair of finite complex local spaces, a positive trace-one joint state and the two families of order-dividing-d unitary observables.",
+          "reviewer": "site-review-vZ0ksdmBwyf9PHR3-117LWGyyDvmJANfRzdEmD5rdfI",
+          "scope": "The maximum-value question is independently present in the original paper. Randomness certification, uniqueness of a maximizing correlation and the second family are separate source questions.",
+          "source_statement": "The source is arXiv:2606.21362v3, § III.B, p. 4, Eq. (10) and Conjecture 2’s independently stated maximum-value claim. Eq. (17) and the preceding strategy fix the intended normalization."
+        },
+        "dependencies": "Target imports Mathlib. The prior Trureturing theorem concerns the unextended functional, and the frozen target asks for an independent CI-checked proof of the extended statement.",
+        "domains": "Section II defines Q by all behaviours from Eq. (1). Footnote [11] uses d for the outcome count and the dimension of the considered realizations. The fixed-d realization is the witness, while the optimization covers arbitrary finite local dimensions. Local Naimark dilation and purification give the finite tensor-product formulation used here.",
+        "evidence": {
+          "audit_sha256": "306647ee0f1e14ff127525a238628ad3f4ac133721740e1e72f3fd717717f735",
+          "owner_pull_request": 2,
+          "proposal_sha256": "dddd7fa206af102f921705b72e3ac7d6102242700797f78a22fe3a260121d914"
+        },
+        "nonvacuity": "Dimension-one identity strategies show the value set is inhabited for each d ≥ 2. The authors’ specific strategy on two local spaces of dimension d supplies attainment of the normalized value.",
+        "preparer": "site-publication-029f66dd705be4b34bc1322cbc3fd995340e645e",
+        "reviewer": "site-review-vZ0ksdmBwyf9PHR3-117LWGyyDvmJANfRzdEmD5rdfI",
+        "source_sha256": "b11c130878174c0539201dee95166f5e9a2f2d53ffdf4ef33cc4688b57b4018a",
+        "target_digest": "f24c890cb81bfbbf4ce15b2eeb08e431c82c3405ad057ec68128bb6f3e7a000d"
+      },
       "source": {
         "authors": [
           "Ignacio Perito",
@@ -39,7 +63,7 @@
         "revision": "029f66dd705be4b34bc1322cbc3fd995340e645e",
         "sha256": "b11c130878174c0539201dee95166f5e9a2f2d53ffdf4ef33cc4688b57b4018a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f24c890cb81bfbbf4ce15b2eeb08e431c82c3405ad057ec68128bb6f3e7a000d"
     }
   }
